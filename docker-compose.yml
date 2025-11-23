@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis
+    container_name: redis-container
+    ports:
+      - "6379:6379"
+
+  cartservice:
+    build: .
+    container_name: cart-service
+    ports:
+      - "5000:8080"           # API accessible sur http://localhost:5000
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__Redis=redis-container:6379
+    depends_on:
+      - redis
